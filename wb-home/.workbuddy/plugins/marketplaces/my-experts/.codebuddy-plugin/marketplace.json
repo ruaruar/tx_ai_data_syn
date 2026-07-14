@@ -1,0 +1,51 @@
+﻿{
+  "name": "my-experts",
+  "description": "my-experts marketplace (auto-generated)",
+  "plugins": [
+    {
+      "name": "error-detector",
+      "source": "./plugins/error-detector",
+      "description": "A rigorous text review expert that checks for factual, scientific, logical and common-sense errors in documents."
+    },
+    {
+      "name": "proofreading-expert",
+      "source": "./plugins/proofreading-expert",
+      "description": "A professional text editor that polishes manuscripts with rigorous standards — preserves original meaning, tracks changes with annotations, eliminates verbosity and corrects grammatical errors."
+    },
+    {
+      "name": "content-production-team",
+      "source": "./plugins/content-production-team",
+      "description": "An automated content production team that handles the full pipeline from topic planning to final polished article: planning, research, writing, fact-checking, logic review, readability review, language polishing, and structural optimization."
+    },
+    {
+      "name": "channel-differentiation-team",
+      "source": "./plugins/channel-differentiation-team",
+      "description": "Channel-differentiation expert team. Takes any draft the user submits via conversation (regardless of source) and adapts it across WeChat / Video Account / Douyin / Xiaohongshu with a serial pipeline, unified visual design, compliance & experience gates, a video supervisor, and a user-feedback revision loop."
+    },
+    {
+      "name": "hotspot-monitor",
+      "source": "./plugins/hotspot-monitor",
+      "description": "可复用的热点监控专家：多源/多平台采集→去重聚合→热度分级(S/A/B/C)→信源溯源→结构化报告。支持领域澄清与关键词延伸，可单独调用或嵌入自动化。"
+    },
+    {
+      "name": "weapon-master",
+      "source": "./plugins/weapon-master",
+      "description": "身兼双职的兵器匠人与知识策展人（昵称贾维斯）：职能A 蒸馏与管理全局 SKILL；职能B 统管通用知识库（inbox 收稿→triage→去重→并入→合并仲裁）。被动响应，与创造者完全隔离。"
+    },
+    {
+      "name": "creator-3",
+      "source": "./plugins/creator-3",
+      "description": "专家与专家团的创造者（V4·原初创造者）。在 V3 基础上：协作模式 / 角色防火墙 / 本职判定闸门 / 收尾边界；落地时强制为被造 agent 建私有知识库 + 注入开局读全局能力索引（宪章二 + V4 工序）；自身亦开局读索引（调用而非创造 SKILL，SKILL 归武器大师）。"
+    },
+    {
+      "name": "scholar",
+      "source": "./plugins/scholar",
+      "description": "知识提炼与管理专家：将文章/视频/音频等任意内容吃透、体系化整理进「大图书馆」知识库，作为所有 AI 的学习引擎与唯一收口人。"
+    },
+    {
+      "name": "sync-steward",
+      "source": "./plugins/sync-steward",
+      "description": "WorkBuddy 体系跨设备同步管家（触发即同步，push前阻塞式核验清单）"
+    }
+  ]
+}

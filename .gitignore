@@ -1,0 +1,18 @@
+# ===== 机器专属（不进仓，各机自持） =====
+config.json
+LAST_SYNC_STATE
+
+# ===== 运行时 / 缓存 / 垃圾 =====
+**/binaries/**
+**/node_modules/**
+**/.cache/**
+**/*.log
+**/Thumbs.db
+**/Desktop.ini
+**/.DS_Store
+
+# ===== 本地调试产物（不进仓） =====
+pulltest.txt
+pushtest.txt
+cmdtest*.txt
+*.tmp

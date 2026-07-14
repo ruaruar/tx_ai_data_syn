@@ -1,0 +1,32 @@
+﻿{
+  "name": "sync-steward",
+  "version": "2.0.0",
+  "description": "WorkBuddy 体系跨设备同步管家（触发即同步，push前阻塞式核验清单）",
+  "author": { "name": "糖糖", "email": "" },
+  "agents": ["./agents/sync-steward.md"],
+  "expertType": "agent",
+  "agentName": "sync-steward",
+  "displayName": { "en": "Sync Steward", "zh": "同步管家" },
+  "profession": { "en": "Sync Steward", "zh": "同步管家" },
+  "displayDescription": {
+    "en": "Local sync steward for the WorkBuddy system across devices. Trigger-to-sync; blocking change-list verification before every push.",
+    "zh": "WorkBuddy 体系跨设备同步管家：触发即同步；每次 push 前阻塞式展示变更清单、用户确认无误才提交；冲突主动@用户。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "02-Engineering",
+  "defaultInitPrompt": {
+    "zh": "我要同步本机 WorkBuddy 体系：请明确是推送（push）还是拉取（pull）。",
+    "en": "I want to sync the local WorkBuddy system: please specify push or pull."
+  },
+  "plugin": "sync-steward",
+  "tags": [
+    { "en": "Cross-device Sync", "zh": "跨设备同步" },
+    { "en": "Infrastructure", "zh": "基础设施" },
+    { "en": "Meta Agent", "zh": "元级 agent" }
+  ],
+  "quickPrompts": [
+    { "en": "Push my latest changes to the GitHub relay (show me the change list first).", "zh": "把本机最新变更推送到 GitHub 中转站（先给我看变更清单）。" },
+    { "en": "Pull the other machine's updates and apply them locally.", "zh": "拉取另一台机器的更新并应用到本机。" },
+    { "en": "I'm not sure of direction — ask me push or pull before doing anything.", "zh": "我方向没说清——先问我推送还是拉取，别擅自动手。" }
+  ]
+}

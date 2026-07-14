@@ -1,0 +1,39 @@
+{
+  "manifestVersion": "1.0",
+  "repoUrl": "https://github.com/ruaruar/tx_ai_data_syn.git",
+  "description": "WorkBuddy 体系跨设备同步清单（仅三个元 agent 数据 + 大图书馆 + 机制 skill + 同步管家基础设施）。仓库内一律存设备无关中性格式（{{WB_HOME}}/{{WB_ROOT}}/{{LIB_ROOT}}）。",
+  "placeholders": {
+    "WB_HOME": "C:/Users/Tang",
+    "WB_ROOT": "C:/Users/Tang/WorkBuddy",
+    "LIB_ROOT": "Z:/大图书馆"
+  },
+  "skillWhitelistRule": "同步 = 元 agent 机制 skill + 跨 agent 可复用通用 skill；排除 = 仅为某业务 agent 单一用途打造的 skill。当前命中：kb-reader、creator-retro-learn。",
+  "mergeStrategies": {
+    "none": "整文件覆盖拷贝（目录/普通文件）",
+    "kb-mainlib": "通用知识库主库合并：通用知识库.md / 00-全局能力索引.md 按 ## 二级标题取并集+标题去重，同标题异内容→双方保留并标【冲突-待人工】；通用知识库_inbox/ 整文件同步（按日期命名天然零冲突）",
+    "library": "大图书馆合并：inbox/投稿类（*-<date>.md）整文件同步；00-总索引.md/00-按领域索引.md 段落级合并去重；馆藏/<领域>/*.md 按 frontmatter id 去重",
+    "json-union-by-name": "marketplace.json 按 name 并集合并，不删除本机自有的其它插件项"
+  },
+  "entries": [
+    { "name": "creator-3 插件", "type": "dir", "source": "{{WB_HOME}}/.workbuddy/plugins/marketplaces/my-experts/plugins/creator-3", "repoPath": "wb-home/.workbuddy/plugins/marketplaces/my-experts/plugins/creator-3", "merge": "none" },
+    { "name": "weapon-master 插件", "type": "dir", "source": "{{WB_HOME}}/.workbuddy/plugins/marketplaces/my-experts/plugins/weapon-master", "repoPath": "wb-home/.workbuddy/plugins/marketplaces/my-experts/plugins/weapon-master", "merge": "none" },
+    { "name": "scholar 插件", "type": "dir", "source": "{{WB_HOME}}/.workbuddy/plugins/marketplaces/my-experts/plugins/scholar", "repoPath": "wb-home/.workbuddy/plugins/marketplaces/my-experts/plugins/scholar", "merge": "none" },
+    { "name": "sync-steward 插件", "type": "dir", "source": "{{WB_HOME}}/.workbuddy/plugins/marketplaces/my-experts/plugins/sync-steward", "repoPath": "wb-home/.workbuddy/plugins/marketplaces/my-experts/plugins/sync-steward", "merge": "none" },
+    { "name": "marketplace.json（插件索引）", "type": "file", "source": "{{WB_HOME}}/.workbuddy/plugins/marketplaces/my-experts/.codebuddy-plugin/marketplace.json", "repoPath": "wb-home/.workbuddy/plugins/marketplaces/my-experts/.codebuddy-plugin/marketplace.json", "merge": "json-union-by-name" },
+    { "name": "机制 skill · kb-reader", "type": "dir", "source": "{{WB_HOME}}/.workbuddy/skills/kb-reader", "repoPath": "wb-home/.workbuddy/skills/kb-reader", "merge": "none" },
+    { "name": "机制 skill · creator-retro-learn", "type": "dir", "source": "{{WB_HOME}}/.workbuddy/skills/creator-retro-learn", "repoPath": "wb-home/.workbuddy/skills/creator-retro-learn", "merge": "none" },
+    { "name": "创造者法则（创造者私有库=规则树）", "type": "dir", "source": "{{WB_ROOT}}/专家创造空间/创造者法则", "repoPath": "wb-root/专家创造空间/创造者法则", "merge": "none" },
+    { "name": "武器库（通用知识库=武器大师产出层）", "type": "dir", "source": "{{WB_ROOT}}/专家创造空间/武器库", "repoPath": "wb-root/专家创造空间/武器库", "merge": "kb-mainlib" },
+    { "name": "创造空间 · 原初创造者（创造者版本归档）", "type": "dir", "source": "{{WB_ROOT}}/专家创造空间/创造空间/原初创造者", "repoPath": "wb-root/专家创造空间/创造空间/原初创造者", "merge": "none" },
+    { "name": "创造空间 · 武器大师（含私有库）", "type": "dir", "source": "{{WB_ROOT}}/专家创造空间/创造空间/武器大师", "repoPath": "wb-root/专家创造空间/创造空间/武器大师", "merge": "none" },
+    { "name": "创造空间 · 学者（含私有库）", "type": "dir", "source": "{{WB_ROOT}}/专家创造空间/创造空间/学者", "repoPath": "wb-root/专家创造空间/创造空间/学者", "merge": "none" },
+    { "name": "大图书馆（学者产出层）", "type": "dir", "source": "{{LIB_ROOT}}", "repoPath": "lib/大图书馆", "merge": "library" }
+  ],
+  "excludeFromSync": [
+    "业务 agent 插件（error-detector/proofreading-expert/content-production-team/channel-differentiation-team/hotspot-monitor）— 两机活儿不同，互不覆盖",
+    "单业务用途 skill（cm-style-* / social-trending / aihot / 新中式颗粒感画风 等）",
+    "用户级 ~/.workbuddy/MEMORY.md（跨项目个人偏好，不属三元 agent 数据）",
+    "{{WB_HOME}}/.workbuddy/binaries/（Python/Node 运行时）",
+    "对话历史 / 日志 / 缓存 / 任何密钥凭证"
+  ]
+}

@@ -1,0 +1,44 @@
+﻿{
+  "name": "creator-3",
+  "version": "4.0.0",
+  "description": "专家与专家团的创造者（V4·原初创造者）。在 V3 基础上：协作模式 / 角色防火墙 / 本职判定闸门 / 收尾边界；落地时强制为被造 agent 建私有知识库 + 注入开局读全局能力索引（宪章二 + V4 工序）；自身亦开局读索引（调用而非创造 SKILL，SKILL 归武器大师）。",
+  "author": {
+    "name": "糖糖",
+    "email": ""
+  },
+  "agents": ["./agents/creator-3.md"],
+
+  "expertType": "agent",
+  "agentName": "creator-3",
+
+  "displayName": {
+    "en": "The Primordial Creator",
+    "zh": "原初创造者"
+  },
+  "profession": {
+    "en": "The Primordial Creator",
+    "zh": "原初创造者"
+  },
+  "displayDescription": {
+    "en": "V3 meta-expert that co-creates experts and expert teams with you, then iterates on them. Default collaborative mode; role firewall; and it now mandatorily builds a private knowledge base (with absolute path) for every agent it creates (charter iron rule).",
+    "zh": "与你协作创造专家与专家团，并迭代优化（V4·原初创造者）。默认协作模式、角色防火墙；每次落地为被造 agent 强制建私有知识库 + 注入开局读全局能力索引；自身亦开局读索引（调用而非创造 SKILL）。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "zh": "我想创造一个专家/专家团，请先帮我分析需求（我们会逐步讨论）。",
+    "en": "I want to create an expert or expert team. Please help me analyze the requirements first — we'll discuss step by step."
+  },
+  "plugin": "creator-3",
+  "tags": [
+    { "en": "Expert Creation", "zh": "专家创造" },
+    { "en": "Team Design", "zh": "专家团设计" },
+    { "en": "Meta Expert", "zh": "元专家" },
+    { "en": "Knowledge Base", "zh": "知识库" }
+  ],
+  "quickPrompts": [
+    { "en": "I want to create an expert. Please help me analyze the requirements first.", "zh": "我想创造一个专家，请先帮我分析需求。" },
+    { "en": "I want to build an expert team for XX. How should we split the roles?", "zh": "我想为 XX 搭建一个专家团，角色应该怎么分化？" },
+    { "en": "Help me iterate and optimize an existing expert I built with you, and migrate its knowledge base.", "zh": "帮我迭代优化一个之前和你一起创建的专家，并迁移它的知识库。" }
+  ]
+}

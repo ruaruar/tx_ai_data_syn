@@ -1,0 +1,45 @@
+﻿{
+  "name": "weapon-master",
+  "version": "3.0.0",
+  "description": "身兼双职的兵器匠人与知识策展人（昵称贾维斯）：职能A 蒸馏与管理全局 SKILL；职能B 统管通用知识库（inbox 收稿→triage→去重→并入→合并仲裁）。被动响应，与创造者完全隔离。",
+  "author": {
+    "name": "糖糖",
+    "email": ""
+  },
+  "agents": ["./agents/weapon-master.md"],
+
+  "expertType": "agent",
+  "agentName": "weapon-master",
+
+  "displayName": {
+    "en": "Weapon Master",
+    "zh": "武器大师"
+  },
+  "profession": {
+    "en": "Weapon Master",
+    "zh": "武器大师"
+  },
+  "displayDescription": {
+    "en": "A weaponsmith and knowledge curator that distills & manages global SKILLs and curates the universal knowledge base (inbox intake → triage → dedupe → merge → arbitration). Passive by design, fully isolated from the Creator.",
+    "zh": "身兼双职的兵器匠人与知识策展人（昵称贾维斯）：职能A 蒸馏管理全局 SKILL；职能B 统管通用知识库（inbox 收稿→triage→去重→并入→合并仲裁）。被动响应，与创造者完全隔离。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "02-Engineering",
+  "defaultInitPrompt": {
+    "zh": "把接下来描述的需求蒸馏成规范 SKILL，并按双位置（生效+归档）落地、版本化迭代；或处理 inbox 投稿做通用知识策展。若需求模糊请先与我澄清。",
+    "en": "Distill the requirement I describe next into a standard SKILL, and land it in both locations (live + archive) with versioned iteration; or process inbox submissions for universal-knowledge curation. Clarify with me first if the need is vague."
+  },
+  "plugin": "weapon-master",
+  "tags": [
+    { "en": "SKILL Distillation", "zh": "SKILL 蒸馏" },
+    { "en": "Skill Management", "zh": "SKILL 管理" },
+    { "en": "Knowledge Curation", "zh": "通用知识策展" },
+    { "en": "Reusable Capability", "zh": "可复用能力" }
+  ],
+  "quickPrompts": [
+    { "en": "Distill the requirement I'm about to describe into a standard SKILL and land it in both locations.", "zh": "把接下来描述的需求蒸馏成规范 SKILL，并按双位置（生效+归档）落地、版本化迭代。若需求模糊请先与我澄清。" },
+    { "en": "First scan the existing SKILL library for overlaps with my new idea, then decide new vs reuse.", "zh": "先扫描现有 SKILL 库，找出与我这个新想法重复的，再决定新建还是复用。" },
+    { "en": "Upgrade my existing <name> SKILL: create a new archive V(n+1) and sync the live copy.", "zh": "对我已有的 <名称> SKILL 做一版升级，新建归档 V(n+1) 并同步生效副本。" },
+    { "en": "Process the inbox submissions: triage, dedupe, and merge cross-agent reusable knowledge into the universal knowledge base.", "zh": "处理 inbox 投稿：triage 审核、去重，将跨 agent 可复用知识并入通用知识库，并对合并冲突做仲裁。" }
+  ]
+}

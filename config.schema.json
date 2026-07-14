@@ -1,0 +1,17 @@
+{
+  "WB_HOME": {
+    "description": "Windows 用户主目录（绝对路径，统一用正斜杠 /）",
+    "example": "C:/Users/Tang",
+    "required": true
+  },
+  "WB_ROOT": {
+    "description": "WorkBuddy 工作区根目录，通常 = WB_HOME/WorkBuddy",
+    "example": "C:/Users/Tang/WorkBuddy",
+    "required": true
+  },
+  "LIB_ROOT": {
+    "description": "大图书馆根目录。可空：首次 pull 时由本地助理/同步管家询问用户后写入本机 config.json",
+    "example": "Z:/大图书馆",
+    "required": false
+  }
+}

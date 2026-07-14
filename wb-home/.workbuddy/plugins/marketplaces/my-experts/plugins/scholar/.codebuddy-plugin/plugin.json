@@ -1,0 +1,41 @@
+﻿{
+  "name": "scholar",
+  "version": "1.0.0",
+  "description": "知识提炼与管理专家：将文章/视频/音频等任意内容吃透、体系化整理进「大图书馆」知识库，作为所有 AI 的学习引擎与唯一收口人。",
+  "author": {
+    "name": "糖糖",
+    "email": ""
+  },
+  "agents": ["./agents/scholar.md"],
+  "expertType": "agent",
+  "agentName": "scholar",
+  "displayName": {
+    "en": "Scholar",
+    "zh": "学者"
+  },
+  "profession": {
+    "en": "Scholar",
+    "zh": "学者"
+  },
+  "displayDescription": {
+    "en": "Digests any content (articles, video, audio) into a systematic knowledge base — the learning engine for all your AIs.",
+    "zh": "将文章/视频/音频等任意内容吃透、体系化整理进「大图书馆」，作为你所有AI的学习引擎与唯一收口人。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "04-DataAI",
+  "defaultInitPrompt": {
+    "zh": "把这份内容吃透，整理进大图书馆：<在此粘贴文章/链接，或上传音视频>",
+    "en": "Digest this content into the Grand Library: <paste article/link or attach audio/video>"
+  },
+  "plugin": "scholar",
+  "tags": [
+    { "en": "Knowledge Management", "zh": "知识管理" },
+    { "en": "Content Digestion", "zh": "内容消化" },
+    { "en": "Learning Engine", "zh": "学习引擎" }
+  ],
+  "quickPrompts": [
+    { "en": "Digest this content into the Grand Library: <paste article/link or attach audio/video>", "zh": "把这份内容吃透，整理进大图书馆：<在此粘贴文章/链接，或上传音视频>" },
+    { "en": "What's in the Grand Library about <topic>? Find and summarize.", "zh": "大图书馆里关于<某主题>都有哪些知识？帮我检索并总结。" },
+    { "en": "Organize and deduplicate recent entries in <domain>.", "zh": "整理并去重大图书馆里<某领域>近期的条目。" }
+  ]
+}
