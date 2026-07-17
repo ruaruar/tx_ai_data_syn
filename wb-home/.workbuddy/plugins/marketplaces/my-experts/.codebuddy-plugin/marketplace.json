@@ -46,6 +46,11 @@
       "name": "sync-steward",
       "source": "./plugins/sync-steward",
       "description": "WorkBuddy 体系跨设备同步管家（触发即同步，push前阻塞式核验清单）"
+    },
+    {
+      "name": "chief-justice",
+      "source": "./plugins/chief-justice",
+      "description": "专家体系的规则治理与收口方（大法官，昵称尺子）：牵头全局治理重构，负责宪法规范与所有自建 agent 领域法的统一口径、日常收口、立法提案受理与主动巡检。"
     }
   ]
 }

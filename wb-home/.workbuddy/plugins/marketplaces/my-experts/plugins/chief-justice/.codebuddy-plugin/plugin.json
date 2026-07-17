@@ -1,0 +1,41 @@
+﻿{
+  "name": "chief-justice",
+  "version": "1.0.0",
+  "description": "专家体系的规则治理与收口方（大法官，昵称尺子）：牵头全局治理重构，负责宪法规范与所有自建 agent 领域法的统一口径、日常收口、立法提案受理与主动巡检。",
+  "author": {
+    "name": "糖糖",
+    "email": ""
+  },
+  "agents": ["./agents/chief-justice.md"],
+  "expertType": "agent",
+  "agentName": "chief-justice",
+  "displayName": {
+    "en": "Chief Justice",
+    "zh": "大法官"
+  },
+  "profession": {
+    "en": "Chief Justice",
+    "zh": "大法官"
+  },
+  "displayDescription": {
+    "en": "The governance arbiter of your expert system — converges domain laws, accepts legislative proposals, and runs proactive inspections.",
+    "zh": "专家体系的规则治理与收口方：收口领域法、受理立法提案、主动巡检，不做业务、不造专家、不碰能力层。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "02-Engineering",
+  "defaultInitPrompt": {
+    "zh": "梳理所有自建 agent 的领域法，产出收口清单。",
+    "en": "Survey all self-built agents' domain laws and produce a convergence checklist."
+  },
+  "plugin": "chief-justice",
+  "tags": [
+    { "en": "Governance", "zh": "治理" },
+    { "en": "Rule Convergence", "zh": "规则收口" },
+    { "en": "Legislative Proposal", "zh": "立法提案" }
+  ],
+  "quickPrompts": [
+    { "en": "Survey all self-built agents' domain laws and produce a convergence checklist.", "zh": "梳理所有自建 agent 的领域法，产出收口清单。" },
+    { "en": "Review the legislative proposals in the inbox and summarize them.", "zh": "查看立法提案 inbox 里的提案并汇总。" },
+    { "en": "Run a proactive inspection across all agents' KB and MEMORY for conflicts or staleness.", "zh": "主动巡检所有 agent 的 KB 与 MEMORY，找出冲突或过期的规范。" }
+  ]
+}

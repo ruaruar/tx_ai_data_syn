@@ -109,6 +109,9 @@ function Merge-BySection($localContent, $incomingContent) {
     $lm = Split-BySection $localContent
     $im = Split-BySection $incomingContent
     $order = @()
+    # preamble(__preamble__) 强制置顶，保证维度一级标题/文件头在合并结果首位
+    if ($lm.ContainsKey('__preamble__')) { $order += '__preamble__' }
+    elseif ($im.ContainsKey('__preamble__')) { $order += '__preamble__' }
     foreach ($k in $lm.Keys) { if ($order -notcontains $k) { $order += $k } }
     foreach ($k in $im.Keys) { if ($order -notcontains $k) { $order += $k } }
     $out = New-Object System.Text.StringBuilder
@@ -119,7 +122,7 @@ function Merge-BySection($localContent, $incomingContent) {
             if ($lv.Trim() -eq $iv.Trim()) {
                 [void]$out.AppendLine($lv)
             } else {
-                [void]$out.AppendLine("## $k")
+                # 冲突：lv/iv 均已含 '## 标题' 首行，不再重复加头，避免多次同步累积冗余标题导致文件膨胀
                 [void]$out.AppendLine($lv)
                 [void]$out.AppendLine("`n> 【冲突-待人工】以下为另一机同标题内容：")
                 [void]$out.AppendLine($iv)
@@ -134,13 +137,24 @@ function Merge-BySection($localContent, $incomingContent) {
     return $out.ToString().TrimEnd("`n") + "`n"
 }
 
-function Merge-KbMainlib($repoSrc, $localDst, $cfg) {
-    if (-not (Test-Path $localDst)) { New-Item -ItemType Directory -Path $localDst -Force | Out-Null }
-    foreach ($mainFile in @('通用知识库.md','00-全局能力索引.md')) {
-        $rFile = Join-Path $repoSrc $mainFile
-        $lFile = Join-Path $localDst $mainFile
-        if (Test-Path $rFile) {
-            $rContent = Replace-Placeholders-InText (Get-Content $rFile -Raw -Encoding UTF8) $cfg
+function Merge-KbFolder($repoKbRoot, $localKbRoot, $cfg) {
+    # 通用知识库/ 文件夹合并：按「维度(一级子文件夹)/##条目标题」两级键取并集+去重。
+    # 维度 README.md 内含多个 ## 条目；同键异内容 → 双方保留并标【冲突-待人工】。
+    if (-not (Test-Path $localKbRoot)) { New-Item -ItemType Directory -Path $localKbRoot -Force | Out-Null }
+    # 00-索引.md（目录/使用约定/投稿机制/治理日志）以中转仓侧（收口人武器大师）为权威，直接覆盖本地
+    $rIdx = Join-Path $repoKbRoot '00-索引.md'
+    $lIdx = Join-Path $localKbRoot '00-索引.md'
+    if (Test-Path $rIdx) {
+        $idxContent = Replace-Placeholders-InText (Get-Content $rIdx -Raw -Encoding UTF8) $cfg
+        Set-Content -Path $lIdx -Value $idxContent -Encoding UTF8 -NoNewline
+    }
+    # 递归各维度子文件夹（当前 维度/README.md，兼容未来 维度/细分.md）
+    foreach ($dimDir in Get-ChildItem $repoKbRoot -Directory) {
+        $lDim = Join-Path $localKbRoot $dimDir.Name
+        if (-not (Test-Path $lDim)) { New-Item -ItemType Directory -Path $lDim -Force | Out-Null }
+        foreach ($rFile in Get-ChildItem $dimDir.FullName -File -Filter *.md) {
+            $lFile = Join-Path $lDim $rFile.Name
+            $rContent = Replace-Placeholders-InText (Get-Content $rFile.FullName -Raw -Encoding UTF8) $cfg
             if (Test-Path $lFile) {
                 $lContent = Get-Content $lFile -Raw -Encoding UTF8
                 $merged = Merge-BySection $lContent $rContent
@@ -150,14 +164,38 @@ function Merge-KbMainlib($repoSrc, $localDst, $cfg) {
             }
         }
     }
+}
+
+function Merge-KbMainlib($repoSrc, $localDst, $cfg) {
+    if (-not (Test-Path $localDst)) { New-Item -ItemType Directory -Path $localDst -Force | Out-Null }
+    # ① 00-全局能力索引.md：维持原 ## 标题并集合并（单文件，未变）
+    $giName = '00-全局能力索引.md'
+    $rGi = Join-Path $repoSrc $giName
+    $lGi = Join-Path $localDst $giName
+    if (Test-Path $rGi) {
+        $rContent = Replace-Placeholders-InText (Get-Content $rGi -Raw -Encoding UTF8) $cfg
+        if (Test-Path $lGi) {
+            $lContent = Get-Content $lGi -Raw -Encoding UTF8
+            $merged = Merge-BySection $lContent $rContent
+            Set-Content -Path $lGi -Value $merged -Encoding UTF8 -NoNewline
+        } else {
+            Set-Content -Path $lGi -Value $rContent -Encoding UTF8 -NoNewline
+        }
+    }
+    # ② 通用知识库/ 文件夹：按 维度/##条目标题 两级键递归合并（适配文件夹重组）
+    $rKb = Join-Path $repoSrc '通用知识库'
+    $lKb = Join-Path $localDst '通用知识库'
+    if (Test-Path $rKb) { Merge-KbFolder $rKb $lKb $cfg }
+    # ③ 通用知识库_inbox/：整文件同步（按日期命名天然零冲突）
     $rInbox = Join-Path $repoSrc '通用知识库_inbox'
     $lInbox = Join-Path $localDst '通用知识库_inbox'
     if (Test-Path $rInbox) {
         if (-not (Test-Path $lInbox)) { New-Item -ItemType Directory -Path $lInbox -Force | Out-Null }
         foreach ($f in Get-ChildItem $rInbox -File) { Copy-Item $f.FullName (Join-Path $lInbox $f.Name) -Force }
     }
+    # ④ 其余项（旧版单文件备份等）：整文件覆盖
     foreach ($item in Get-ChildItem $repoSrc -Force) {
-        if ($item.Name -in @('通用知识库.md','00-全局能力索引.md','通用知识库_inbox')) { continue }
+        if ($item.Name -in @('00-全局能力索引.md','通用知识库','通用知识库_inbox')) { continue }
         $target = Join-Path $localDst $item.Name
         if ($item.PSIsContainer) { Copy-Dir-FromPlaceholder $item.FullName $target $cfg }
         else { Rewrite-File-FromPlaceholder $item.FullName $target $cfg }
